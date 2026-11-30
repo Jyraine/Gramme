@@ -45,7 +45,7 @@ Pour retirer quelqu'un, supprime sa ligne. Tous les invités voient et modifient
 - **Hors ligne** : l'application s'ouvre et affiche les dernières données enregistrées. Les modifications demandent une connexion.
 - **E-mails** : l'envoi intégré de Supabase est limité à quelques messages par heure, ce qui suffit pour confirmer les comptes de quelques amis. Pour un groupe plus grand ou pour modifier le texte des e-mails, configure un envoi personnalisé (**Authentication**, **Emails**, **SMTP Settings**).
 - **Mot de passe oublié** : pas encore géré dans l'application. En cas d'oubli, supprime l'utilisateur dans Supabase (**Authentication**, **Users**) et recrée le compte.
-- **Pause du projet** : un projet Supabase gratuit sans aucune activité pendant une semaine est mis en pause. Il se relance en un clic depuis le tableau de bord, sans perte de données.
+- **Pause du projet** : un projet Supabase gratuit sans activité pendant une semaine est mis en pause. Le workflow `.github/workflows/supabase-reveil.yml` lit la base tous les 2 jours pour l'éviter, sans aucun réglage (il prend l'adresse et la clé dans `config.js`). S'il échoue, GitHub t'envoie un e-mail : le projet est sans doute déjà en pause, relance-le en un clic depuis le tableau de bord Supabase (« Resume project »), sans perte de données.
 - **Nom de domaine** : pour une adresse à toi (par exemple `gramme.fr`), achète le domaine chez un registraire, puis renseigne-le dans **Settings > Pages > Custom domain**.
 - **Sauvegarde** : pense à exporter de temps en temps tes tables depuis le **Table Editor** de Supabase.
 
@@ -55,6 +55,7 @@ Pour retirer quelqu'un, supprime sa ligne. Tous les invités voient et modifient
 | `index.html` | L'application entière |
 | `config.js` | Adresse et clé du projet Supabase |
 | `schema.sql` | Tables, règles d'accès et fonctions à exécuter une fois |
+| `.github/workflows/supabase-reveil.yml` | Réveil automatique de la base Supabase tous les 2 jours |
 | `sw.js`, `manifest.webmanifest` | Installation sur l'écran d'accueil et mode hors ligne |
 | `icon.svg`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` | Icônes |
 
